@@ -24,23 +24,17 @@ void cargaNombreBancos(Banco vBancos[]);
 void cargaTasaAnualCapital(Banco vBancos[], float &capitalInicial);
 float validarTasaCapital(Banco vBancos [], int i, int j, float &capitalInicial);
 
-
 //Puntos para Resolucion
 void mostrarPunto3a(Banco vBancos[], float capitalInicial);
 void mostrarPunto3b(Banco vBancos[], float capitalInicial);
 void mostrarPunto3c(Banco vBancos[], float capitalInicial);
 
-
-
 //Menu principal
 void menu();
 
-
 int main()
 {
-  
   menu();
-
   return 0;
 }
 
@@ -56,7 +50,6 @@ float validarTasaCapital(Banco vBancos [], int i, int j, float &capitalInicial){
   float valido;
   regex entradaTestigo(("^[0-9]+(\\.[0-9]+)?$"));
   
-
   if(i == 0 && j == 0){ //valido el capital inicial
     cout << "Ingrese el CAPITAL INICIAL: $";
     do{
@@ -80,7 +73,6 @@ float validarTasaCapital(Banco vBancos [], int i, int j, float &capitalInicial){
 
 void cargaTasaAnualCapital(Banco vBancos[], float &capitalInicial){
   for(int i = 0; i < CANTIDAD_BANCOS; i++){
-    
     for(int j = 0; j < CANTIDAD_ANIOS; j++){
       vBancos[i].vTasaAnual[j] = validarTasaCapital(vBancos, i, j, capitalInicial);
       vBancos[i].promedio += vBancos[i].vTasaAnual[j]; //acumulo para luego sacar el  promedio
@@ -108,7 +100,6 @@ void cargaTasaAnualCapital(Banco vBancos[], float &capitalInicial){
 
 
 void mostrarPunto3a(Banco vBancos[], float capitalInicial){
-  
   //obtengo promedio maximo por indice
   int mayorTasaIndiceBanco = 0; //asumo que el indice cero es el mayor
   for(int i = 1; i < CANTIDAD_BANCOS; i++){
@@ -122,12 +113,10 @@ void mostrarPunto3a(Banco vBancos[], float capitalInicial){
   for(int i = 0; i < CANTIDAD_BANCOS; i++){
     cout << left << setw(12) << vBancos[i].nombre << "$" << setw(17) << capitalInicial << setw(5) << vBancos[i].promedio << "%" << right << setw(13) << "$" << (capitalInicial * (vBancos[i].promedio / 100)) << endl; 
   }
-
   cout << endl << "La opcion mas rentables es en el banco " << vBancos[mayorTasaIndiceBanco].nombre << " con una tasa anual de " << vBancos[mayorTasaIndiceBanco].promedio << "%" << endl;
 }
 
 void mostrarPunto3b(Banco vBancos[], float capitalInicial){
-  
   //Capitales Iniciales para Cada Banco
   float capitalAcumulativoTrimestral[CANTIDAD_BANCOS];
   for(int i = 0; i < CANTIDAD_BANCOS; i++){
@@ -187,7 +176,6 @@ void mostrarPunto3c(Banco vBancos[], float capitalInicial){
     cout << endl;
   }
 
-
   //HEADER
   cout << left << setw(12) << "BANCO" << setw(18) << "CAPITAL INICIAL"  << setw(18) << "TASA MENSUAL" << "RENDIMIENTO(Ganancia)" << endl;
   cout << "--------------------------------------------------------------------------" << endl;
@@ -196,7 +184,6 @@ void mostrarPunto3c(Banco vBancos[], float capitalInicial){
   }
     
   cout << endl << "La opcion mas rentable es en el banco " << vBancos[maxIndice].nombre  << " con un rendimiento total de $"  << (capitalAcumulativoMensual[maxIndice] - capitalInicial) << endl;
-
 }
 
 
@@ -211,7 +198,6 @@ void menu(){
   system("pause");//luego de la carga hago pausa para ver datos  
   cout << fixed << setprecision(2); // es para que todos los COUT sean con 2 decimales a partir de aqui
 
-   
   do{
     system("cls");
 
@@ -219,45 +205,21 @@ void menu(){
     cout << "1. Inversion por un anio completo con la tasa anual promedio para cada banco(con el banco recomendado y la opcion mas rentable)" << endl;
     cout << "2. Inversion trimestral con interes compuesto por un anio para cada banco(con el banco recomendado y la opcion mas rentable)" << endl;
     cout << "3. Inversion mensual con interes compuesto por un anio para cada banco(con el banco recomendado y la opcion mas rentable)" << endl;
-
-
     cout << "0. Salir" << endl; 
     
     cout << endl << "Ingrese la Opcion: ";
     cin >> opcion;
-
     system("cls");
+
     switch(opcion)
     {  
-      case 1:{
-        mostrarPunto3a(vBancos, capitalInicial);
-        break; 
-      }
-
-      case 2: {
-        mostrarPunto3b(vBancos, capitalInicial);
-        break; 
-      }
-
-       case 3: {
-        mostrarPunto3c(vBancos, capitalInicial);
-        break; 
-      }
-      
-      
-      case 0:
-        cout << "Gracias por usar el programa" << endl;
-      break;
-      
-      default:
-        cout << "¡Opcion no valida! Por favor, intente de nuevo." << endl;
-        break; 
-      
+      case 1: mostrarPunto3a(vBancos, capitalInicial); break;   
+      case 2: mostrarPunto3b(vBancos, capitalInicial); break; 
+      case 3: mostrarPunto3c(vBancos, capitalInicial); break; 
+      case 0: cout << "Gracias por usar el programa" << endl; break;
+      default: cout << "¡Opcion no valida! Por favor, intente de nuevo." << endl; break; 
     }
-    
     if(opcion != 0) system("pause");//en el break corta switch y entra por aca siempre
-
   }while(opcion != 0);
-
 }
 
